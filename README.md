@@ -14,6 +14,7 @@ This is a **complete design and development-context starter repository**, not an
 |---|---|
 | CLAUDE.md | Always-on concise working instructions |
 | GAME_SPECIFICATION.md | Unified product design and source precedence |
+| START_HERE_PROMPT.md | Bootstrap prompt to paste into the first Claude Code session |
 | WORLD_BIBLE.md | Original creative framework, byte-for-byte preserved |
 | reference/ORIGINAL_RPG_SPECIFICATION.md | Original comprehensive RPG/education source, byte-for-byte preserved; superseded where unified spec conflicts |
 | design/CONSTRUCTION.md | Grid, permissions, blueprints, creative building, village |
@@ -26,6 +27,7 @@ This is a **complete design and development-context starter repository**, not an
 | design/QUALITY_AND_SAFETY.md | Safety, learning efficacy and release gates |
 | content/STARTER_SKILLS.json | Proposed seed skill graph, not full curriculum |
 | content/SLICE_CONTRACT.json | Proposed numeric blueprint, water and encounter fixtures |
+| content/SOURCE_HASHES.json | SHA-256 hashes the validator uses to confirm the preserved originals are unchanged |
 | planning/ROADMAP.md | Dependency-ordered milestones |
 | planning/STATUS.md | Current state and evidence |
 | planning/DECISIONS.md | Proposed integration choices and future approvals |
