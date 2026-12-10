@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "status": "proposed deterministic test fixture, not implemented game data",
+  "bridge": {
+    "id": "bridge_01",
+    "dimensions": [
+      2,
+      1,
+      6
+    ],
+    "origin": [
+      0,
+      2,
+      0
+    ],
+    "components": [
+      {
+        "id": "deck_0_0",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "material_id": "timber_deck",
+        "rotation": 0
+      },
+      {
+        "id": "deck_1_0",
+        "offset": [
+          1,
+          0,
+          0
+        ],
+        "material_id": "timber_deck",
+        "rotation": 0
+      },
+      {
+        "id": "deck_0_1",
+        "offset": [
+          0,
+          0,
+          1
+        ],
+        "material_id": "timber_deck",
+        "rotation": 0
+      },
+      {
+        "id": "deck_1_1",
+        "offset": [
+          1,
+          0,
+          1
+        ],
+        "material_id": "timber_deck",
+        "rotation": 0
+      },
+      {
+        "id": "deck_0_2",
+        "offset": [
+          0,
+          0,
+          2
+        ],
+        "material_id": "timber_deck",
+        "rotation": 0
+      },
+      {
+        "id": "deck_1_2",
+        "offset": [
+          1,
+          0,
+          2
+        ],
+        "material_id": "timber_deck",
+        "rotation": 0
+      },
+      {
+        "id": "deck_0_3",
+        "offset": [
+          0,
+          0,
+          3
+        ],
+        "material_id": "timber_deck",
+        "rotation": 0
+      },
+      {
+        "id": "deck_1_3",
+        "offset": [
+          1,
+          0,
+          3
+        ],
+        "material_id": "timber_deck",
+        "rotation": 0
+      },
+      {
+        "id": "deck_0_4",
+        "offset": [
+          0,
+          0,
+          4
+        ],
+        "material_id": "timber_deck",
+        "rotation": 0
+      },
+      {
+        "id": "deck_1_4",
+        "offset": [
+          1,
+          0,
+          4
+        ],
+        "material_id": "timber_deck",
+        "rotation": 0
+      },
+      {
+        "id": "deck_0_5",
+        "offset": [
+          0,
+          0,
+          5
+        ],
+        "material_id": "timber_deck",
+        "rotation": 0
+      },
+      {
+        "id": "deck_1_5",
+        "offset": [
+          1,
+          0,
+          5
+        ],
+        "material_id": "timber_deck",
+        "rotation": 0
+      }
+    ],
+    "source_energy": 12,
+    "reward_xp": 40,
+    "completion_requires": [
+      "matched_components",
+      "learning_resolution",
+      "energy_configuration",
+      "walkable_connection"
+    ],
+    "variants": [
+      {
+        "skill_id": "count_objects",
+        "prompt": "Count the highlighted deck tiles.",
+        "answer": 12
+      },
+      {
+        "skill_id": "add_within_20",
+        "prompt": "There are 6 tiles in each of 2 rows. How many in all?",
+        "answer": 12
+      },
+      {
+        "skill_id": "multiply_facts",
+        "prompt": "How many deck tiles are in 2 rows of 6?",
+        "answer": 12
+      },
+      {
+        "skill_id": "fraction_of_quantity",
+        "prompt": "What is one third of the 12 deck tiles?",
+        "answer": 4
+      },
+      {
+        "skill_id": "ratio_share",
+        "prompt": "Split 12 units of stabilizer energy between channels A and B in a 1:2 ratio.",
+        "answer": [
+          4,
+          8
+        ]
+      }
+    ],
+    "energy_configuration": [
+      4,
+      8
+    ],
+    "notes": "For non-ratio variants the tool provides the fixed energy configuration after planning is resolved; do not claim the plan answer equals the energy split. Ratio variant directly calibrates the energy. Commit source transfer once with completion. Origin is a fixture, adapt to authored scene via transform."
+  },
+  "wheel": {
+    "id": "wheel_01",
+    "source_energy": 12,
+    "branches": [
+      4,
+      4,
+      4
+    ],
+    "reward_xp": 40,
+    "variants": [
+      {
+        "skill_id": "count_objects",
+        "prompt": "Count 4 marked containers in each of 3 groups. How many containers in all?",
+        "answer": 12
+      },
+      {
+        "skill_id": "add_within_20",
+        "prompt": "4 + 4 + 4 = ?",
+        "answer": 12
+      },
+      {
+        "skill_id": "divide_equal",
+        "prompt": "Share 12 units equally among 3 gardens. How many per garden?",
+        "answer": 4
+      },
+      {
+        "skill_id": "fraction_of_quantity",
+        "prompt": "Each garden receives one third of 12 units. How many units is that?",
+        "answer": 4
+      },
+      {
+        "skill_id": "ratio_share",
+        "prompt": "Split 12 units into three equal shares (1:1:1). Give all three shares.",
+        "answer": [
+          4,
+          4,
+          4
+        ]
+      }
+    ],
+    "notes": "For total-count variants player follows visible equal allocation with guided supports. Commit only actual correct allocation; total-count answer alone is not transfer."
+  },
+  "encounter": {
+    "id": "regulator_01",
+    "vitality": 60,
+    "max_vitality": 60,
+    "energy": 3,
+    "max_energy": 6,
+    "reservoir": 12,
+    "disturbance": 6,
+    "pulse_damage": 6,
+    "stabilize_cost": 2,
+    "stabilize_reduction": 2,
+    "protect_cost": 1,
+    "restore_cost": 2,
+    "restore_amount": 12,
+    "calibrate_max_transfer": 3,
+    "reward_xp": 60,
+    "golden_actions": [
+      "stabilize",
+      "calibrate",
+      "stabilize",
+      "stabilize"
+    ],
+    "golden_result": {
+      "vitality": 42,
+      "energy": 0,
+      "reservoir": 9,
+      "disturbance": 0
+    }
+  },
+  "habitat": {
+    "id": "moss_habitat_01",
+    "reward_xp": 20
+  },
+  "expected_total_xp": 160
+}
