@@ -1,0 +1,377 @@
+{
+  "schema_version": 1,
+  "description": "Proposed skill graph seed, not full K\u20136 curriculum. Template IDs denote implementation backlog, not executable generators. Grade hints provisional.",
+  "skills": [
+    {
+      "id": "count_objects",
+      "objective": "Count distinct objects up to 20",
+      "typical_grade_hint": 0,
+      "prerequisites": [],
+      "template_ids": [
+        "count_array"
+      ],
+      "status": "proposed_not_curriculum_reviewed",
+      "implemented": false
+    },
+    {
+      "id": "compare_quantities",
+      "objective": "Compare two quantities",
+      "typical_grade_hint": 0,
+      "prerequisites": [
+        "count_objects"
+      ],
+      "template_ids": [
+        "compare_sets"
+      ],
+      "status": "proposed_not_curriculum_reviewed",
+      "implemented": false
+    },
+    {
+      "id": "compose_ten",
+      "objective": "Compose and decompose quantities within 10",
+      "typical_grade_hint": 0,
+      "prerequisites": [
+        "count_objects"
+      ],
+      "template_ids": [
+        "missing_part"
+      ],
+      "status": "proposed_not_curriculum_reviewed",
+      "implemented": false
+    },
+    {
+      "id": "add_within_20",
+      "objective": "Add quantities within 20",
+      "typical_grade_hint": 1,
+      "prerequisites": [
+        "compose_ten"
+      ],
+      "template_ids": [
+        "add_pair",
+        "missing_part"
+      ],
+      "status": "proposed_not_curriculum_reviewed",
+      "implemented": false
+    },
+    {
+      "id": "subtract_within_20",
+      "objective": "Subtract quantities within 20",
+      "typical_grade_hint": 1,
+      "prerequisites": [
+        "add_within_20"
+      ],
+      "template_ids": [
+        "subtract_pair",
+        "missing_part"
+      ],
+      "status": "proposed_not_curriculum_reviewed",
+      "implemented": false
+    },
+    {
+      "id": "place_value_tens",
+      "objective": "Represent tens and ones",
+      "typical_grade_hint": 1,
+      "prerequisites": [
+        "count_objects"
+      ],
+      "template_ids": [
+        "place_value"
+      ],
+      "status": "proposed_not_curriculum_reviewed",
+      "implemented": false
+    },
+    {
+      "id": "add_within_100",
+      "objective": "Add quantities within 100",
+      "typical_grade_hint": 2,
+      "prerequisites": [
+        "add_within_20",
+        "place_value_tens"
+      ],
+      "template_ids": [
+        "add_pair"
+      ],
+      "status": "proposed_not_curriculum_reviewed",
+      "implemented": false
+    },
+    {
+      "id": "equal_groups",
+      "objective": "Interpret equal groups",
+      "typical_grade_hint": 2,
+      "prerequisites": [
+        "count_objects",
+        "add_within_20"
+      ],
+      "template_ids": [
+        "group_count",
+        "repeated_addition"
+      ],
+      "status": "proposed_not_curriculum_reviewed",
+      "implemented": false
+    },
+    {
+      "id": "arrays",
+      "objective": "Interpret rows and columns",
+      "typical_grade_hint": 2,
+      "prerequisites": [
+        "equal_groups"
+      ],
+      "template_ids": [
+        "count_array",
+        "repeated_addition"
+      ],
+      "status": "proposed_not_curriculum_reviewed",
+      "implemented": false
+    },
+    {
+      "id": "multiply_facts",
+      "objective": "Multiply within 100",
+      "typical_grade_hint": 3,
+      "prerequisites": [
+        "arrays"
+      ],
+      "template_ids": [
+        "multiply_pair",
+        "missing_factor",
+        "group_count"
+      ],
+      "status": "proposed_not_curriculum_reviewed",
+      "implemented": false
+    },
+    {
+      "id": "divide_equal",
+      "objective": "Share or group equally",
+      "typical_grade_hint": 3,
+      "prerequisites": [
+        "multiply_facts"
+      ],
+      "template_ids": [
+        "equal_share",
+        "missing_factor"
+      ],
+      "status": "proposed_not_curriculum_reviewed",
+      "implemented": false
+    },
+    {
+      "id": "fraction_unit",
+      "objective": "Interpret unit fractions",
+      "typical_grade_hint": 3,
+      "prerequisites": [
+        "equal_groups"
+      ],
+      "template_ids": [
+        "fraction_of_set",
+        "fraction_model"
+      ],
+      "status": "proposed_not_curriculum_reviewed",
+      "implemented": false
+    },
+    {
+      "id": "fraction_equivalence",
+      "objective": "Recognize equivalent fractions",
+      "typical_grade_hint": 4,
+      "prerequisites": [
+        "fraction_unit",
+        "multiply_facts"
+      ],
+      "template_ids": [
+        "fraction_equivalence"
+      ],
+      "status": "proposed_not_curriculum_reviewed",
+      "implemented": false
+    },
+    {
+      "id": "fraction_compare",
+      "objective": "Compare fractions",
+      "typical_grade_hint": 4,
+      "prerequisites": [
+        "fraction_equivalence"
+      ],
+      "template_ids": [
+        "fraction_compare"
+      ],
+      "status": "proposed_not_curriculum_reviewed",
+      "implemented": false
+    },
+    {
+      "id": "fraction_of_quantity",
+      "objective": "Find fractional part of a whole-number quantity",
+      "typical_grade_hint": 4,
+      "prerequisites": [
+        "divide_equal",
+        "fraction_unit"
+      ],
+      "template_ids": [
+        "fraction_of_set"
+      ],
+      "status": "proposed_not_curriculum_reviewed",
+      "implemented": false
+    },
+    {
+      "id": "area_rect",
+      "objective": "Find rectangular area with unit squares",
+      "typical_grade_hint": 3,
+      "prerequisites": [
+        "arrays",
+        "multiply_facts"
+      ],
+      "template_ids": [
+        "area_rect"
+      ],
+      "status": "proposed_not_curriculum_reviewed",
+      "implemented": false
+    },
+    {
+      "id": "perimeter_rect",
+      "objective": "Find rectangle perimeter",
+      "typical_grade_hint": 3,
+      "prerequisites": [
+        "add_within_20"
+      ],
+      "template_ids": [
+        "perimeter_rect"
+      ],
+      "status": "proposed_not_curriculum_reviewed",
+      "implemented": false
+    },
+    {
+      "id": "volume_rect",
+      "objective": "Find volume of rectangular prism",
+      "typical_grade_hint": 5,
+      "prerequisites": [
+        "area_rect",
+        "multiply_facts"
+      ],
+      "template_ids": [
+        "volume_rect"
+      ],
+      "status": "proposed_not_curriculum_reviewed",
+      "implemented": false
+    },
+    {
+      "id": "decimal_place",
+      "objective": "Interpret decimal place value",
+      "typical_grade_hint": 4,
+      "prerequisites": [
+        "place_value_tens",
+        "fraction_unit"
+      ],
+      "template_ids": [
+        "decimal_place"
+      ],
+      "status": "proposed_not_curriculum_reviewed",
+      "implemented": false
+    },
+    {
+      "id": "decimal_operations",
+      "objective": "Operate on decimals",
+      "typical_grade_hint": 5,
+      "prerequisites": [
+        "decimal_place",
+        "add_within_100"
+      ],
+      "template_ids": [
+        "decimal_sum"
+      ],
+      "status": "proposed_not_curriculum_reviewed",
+      "implemented": false
+    },
+    {
+      "id": "coordinate_first_quadrant",
+      "objective": "Locate points in first quadrant",
+      "typical_grade_hint": 5,
+      "prerequisites": [
+        "count_objects"
+      ],
+      "template_ids": [
+        "coordinate_point"
+      ],
+      "status": "proposed_not_curriculum_reviewed",
+      "implemented": false
+    },
+    {
+      "id": "ratio_share",
+      "objective": "Allocate quantities in a given ratio",
+      "typical_grade_hint": 6,
+      "prerequisites": [
+        "divide_equal",
+        "fraction_of_quantity"
+      ],
+      "template_ids": [
+        "ratio_allocate"
+      ],
+      "status": "proposed_not_curriculum_reviewed",
+      "implemented": false
+    },
+    {
+      "id": "unit_rate",
+      "objective": "Interpret unit rates",
+      "typical_grade_hint": 6,
+      "prerequisites": [
+        "divide_equal",
+        "ratio_share"
+      ],
+      "template_ids": [
+        "unit_rate"
+      ],
+      "status": "proposed_not_curriculum_reviewed",
+      "implemented": false
+    },
+    {
+      "id": "percent_of_quantity",
+      "objective": "Calculate percent of a quantity",
+      "typical_grade_hint": 6,
+      "prerequisites": [
+        "fraction_of_quantity",
+        "decimal_place"
+      ],
+      "template_ids": [
+        "percent_of_set"
+      ],
+      "status": "proposed_not_curriculum_reviewed",
+      "implemented": false
+    },
+    {
+      "id": "sequence_pattern",
+      "objective": "Recognize and extend numerical patterns",
+      "typical_grade_hint": 2,
+      "prerequisites": [
+        "add_within_20"
+      ],
+      "template_ids": [
+        "sequence_next"
+      ],
+      "status": "proposed_not_curriculum_reviewed",
+      "implemented": false
+    },
+    {
+      "id": "signed_numbers",
+      "objective": "Interpret signed quantities",
+      "typical_grade_hint": 6,
+      "prerequisites": [
+        "compare_quantities",
+        "subtract_within_20"
+      ],
+      "template_ids": [
+        "signed_compare"
+      ],
+      "status": "proposed_not_curriculum_reviewed",
+      "implemented": false
+    },
+    {
+      "id": "missing_value",
+      "objective": "Find unknown in simple equation",
+      "typical_grade_hint": 3,
+      "prerequisites": [
+        "add_within_20",
+        "multiply_facts"
+      ],
+      "template_ids": [
+        "missing_factor",
+        "missing_part"
+      ],
+      "status": "proposed_not_curriculum_reviewed",
+      "implemented": false
+    }
+  ]
+}

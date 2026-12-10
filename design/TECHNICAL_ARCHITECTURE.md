@@ -1,0 +1,43 @@
+# Browser-first architecture and engineering contracts
+
+## Recommended starting stack (decision proposal)
+TypeScript strict mode, Vite build, Three.js with WebGL2 renderer, lightweight HTML/CSS/DOM UI (React only if justified by existing stack or UI complexity), IndexedDB persistence with a narrow adapter, Vitest unit tests and Playwright browser automation. Node LTS compatible with selected dependencies; verify current release requirements and package licenses when installing, pin versions and commit lockfile. Avoid introducing a heavy game engine, server, state library, physics engine or database until a real requirement warrants one. Three.js WebGL renderer requires WebGL2; detect support, show helpful non-game fallback if unavailable, never promise all browsers. Default 3D implementation, not a second 2D game. Use current stable packages only after checking docs. No runtime AI dependency, analytics SDK or externally hosted fonts/assets. Local development requires installation/network approval as applicable; browser game itself should make no third-party network requests.
+
+## Proposed repository (generated application is not included in this package)
+```
+src/
+  app/               # bootstrap, screen state, lifecycle, composition
+  domain/
+    world/           # grid, regions, movement, permissions, collision, navigation
+    construction/    # materials, blueprints, edits, project validation
+    learning/        # skill graph, exact math, question generator, evidence, adaptation
+    narrative/       # quest machine, dialogue, flags, journal
+    magic/           # sources, transfers, devices, encounter state machine
+    companions/      # relationships, behavior, recruitment
+    progression/     # rewards, XP, inventory, unlocks
+  render/            # Three.js scene, chunk meshes, camera, picking, animation
+  input/             # action mapping keyboard/pointer/touch, mode routing
+  ui/                # accessible DOM overlays, build catalog, journal, learning panels
+  persistence/       # IndexedDB, serialization, migration, checkpoints
+  content/           # runtime validated authored data, original assets metadata
+  audio/             # browser audio, preferences, unlock on gesture
+  tests/             # reusable fixtures (or colocate unit tests)
+tests/e2e/           # browser journeys, mobile emulation, evidence
+public/assets/       # original/licensed assets only
+```
+Keep domain modules plain serializable TS, no browser/rendering dependency; renderer consumes snapshots and visual events, never decides quest completion. UI sends intent, not authoritative state mutations. One simulation controller orchestrates commands and transactions. Avoid global singleton state accessed by every subsystem. Use dependency injection for RNG, clock, storage and asset access. Engine math uses world units; UI locale formatting separate from calculation. Content schemas versioned and validated at boot or build; never execute code from content strings.
+
+## World / input / renderer
+Use a fixed simulation tick (e.g. 30 Hz) and render interpolation; cap elapsed time after tab suspend, pause when hidden, clear pressed inputs on blur, no catch-up damage. AABB swept collision or equivalent for avatar, broad phase via grid, gravity/jump and step-up tuned; protect against tunneling. Render only visible exposed faces, chunk-local mesh rebuild on edit including affected neighbors, material batching/instancing for scenery; dispose GPU resources when replaced. Keep mesh generation separate and test visible-face counts. Raycast against rendered cells or grid DDA, map target face to discrete cell robustly; keyboard cursor alternative. Distinguish non-solid previews from committed geometry. Nav graph for authored paths with conditional links and simple local obstacle checks; path recomputation on project completion, bounded NPC updates. Use seeded curated terrain, not massive generation. Add workers/greedy meshing only after profiling. Render quality tiers cap DPR (e.g. 1–1.5 low, 2 high), draw distance, shadow complexity, particles and active entities. Responsive resize accounts for device pixel ratio, safe areas and browser viewport changes. Math modal focus traps and restores focus; pause relevant inputs, keep world rendered still where useful. Provide system-level fallback for WebGL context loss and restore world from state, not from GPU buffers.
+
+## State ownership and command model
+Each command has unique commandId, expected save/state revision and domain-specific validated payload. Main controller evaluates against current state, validates all involved invariants, creates one next-state transaction and outbox events. State update atomic at domain level; render/audio effects happen after commit, never award resources. Commands: move, interact, startProject, preview (transient), place/remove, undo/redo, requestChallenge, submitAnswer, resolveChallenge, applyDevice, chooseAction, completeQuest, recruitCompanion. Transient movement/render state not saved every frame; checkpoint safe position on interval and meaningful transition. Persist important operations immediately. Event receipts: stable deterministic completion IDs (quest ID + version + nonrepeatable completion or repeat run ID), challenge/submission IDs, reward ledger. Process idempotently; no UI-driven `awardXP` direct method. A capability token is tied to context ID/version and resolution, consumed once. Cross-domain transaction updates world, quest, inventory, reward, evidence as appropriate. Don't let event listener ordering dictate correctness. Outbox events for visuals, telemetry-local and notification only after authoritative state commit.
+
+## Persistence
+Profile local UUID (not real identity), one or multiple local slots later; schemaVersion, contentVersion, worldSeed, region edits, avatar/safe checkpoint, permissions, material unlocks, project state, quest flags, journal, pending encounter/challenge, inventory, companion, XP/reward receipts, learning evidence and settings. Store versioned snapshot plus previous known-good snapshot in IndexedDB atomic transaction. Validate on load, migrate explicitly, refuse unsupported newer versions with export/reset options; never silently discard data. Persist pending question seed and hints; save turn boundary with IDs; rollback incomplete transition only to last committed state. Export/import local JSON through explicit UI with schema/size validation; never overwrite existing slot without confirmation. On quota errors, show unsaved indicator, retain last valid checkpoint and offer export. Do not promise permanent browser storage. Local mode single active tab: detect conflicting writes via revision; use appropriate lock/coordination if supported, reject stale writes and offer reload, do not merge blindly. Use test-injected storage failure and clock. No account, cloud sync, backend or external service until M5 gate.
+
+## Content and contracts
+Use JSON or typed definitions plus runtime schemas; stable versioned identifiers for skill, question template, region, NPC, blueprint, object, creature, quest, device, encounter, reward and clue. Validate uniqueness, references, cycles (quest/prerequisite graphs), geometry duplicates, finite ranges and exact answers. Data examples in `content/` are input design fixtures, not executable game assets; transform into runtime definitions in M0/M1 with tests. Separate authored data from save state. Retain license/source metadata per asset. Use locale-ready keys for all display text, never IDs as child-facing dialogue. No copyrighted sample textures or music. If using temporary procedural primitives, tag as prototype and replace/refine before public presentation.
+
+## Build and tests
+During bootstrap create scripts: `npm run dev`, `npm run typecheck`, `npm run lint`, `npm run test`, `npm run validate:content`, `npm run build`, `npm run test:e2e`. Document exact commands once implemented. Unit tests on math, world edits, device conservation, quests, encounter turns, rewards and saves; integration tests on command transactions and render adapter; browser E2E on first journey, save and reload, mobile controls. Use seeded fixtures and deterministic clock; no flaky sleeps; wait on semantic state or accessible DOM. Test harness may expose debug info only in dev/test builds and no personal data. Test actual visible building/collision and world changes, not just hidden flags. Screenshots for desktop/mobile landscape/portrait; actual device compatibility separate. CI later runs locked install, lint, typecheck, tests, content validation, build and E2E; do not claim commands passed until run.
